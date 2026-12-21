@@ -136,9 +136,6 @@ a{color:inherit}
 .res .big b{font-size:clamp(40px,4.6vw,54px);line-height:1;color:#39c2dc}
 .res .big span{font-size:17px;font-weight:500}
 .res .why{color:#c9d3e3;font-size:15px;margin-top:12px}
-.res dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:14px 0 0;font-size:14px}
-.res dt{color:#93a1b7}
-.res dd{margin:0;color:#e3e8f0}
 .res h3{font-size:14px;margin:16px 0 4px;color:#fff}
 .res ul{margin:0;padding-left:18px;font-size:14px;color:#c9d3e3}
 .res li{margin:3px 0}
@@ -150,15 +147,19 @@ a{color:inherit}
 .res pre{white-space:pre-wrap;font-size:13px;color:#dbe1ee;margin:8px 0 0}
 @media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.res{position:static}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li:nth-child(2){border-right:0;margin-right:0}}
 @media(max-width:440px){.tool fieldset{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow li{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}}
-@media print{body *{visibility:hidden}.res,.res *{visibility:visible}.res{position:absolute;left:0;top:0;width:100%;background:#fff;color:#000}.res *{color:#000!important}.res .btns,.res .ok{display:none}}
+.res h3 small{font-size:12px;font-weight:500;color:#93a1b7;margin-left:6px}
+.res ul.lock{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.res ul.lock li{margin:0;padding:8px 10px 8px 32px;border:1px solid #2b4060;border-radius:2px;color:#93a1b7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='7' rx='1' fill='none' stroke='%237f8ea6' stroke-width='1.4'/%3E%3Cpath d='M5.5 7V5a2.5 2.5 0 0 1 5 0v2' fill='none' stroke='%237f8ea6' stroke-width='1.4'/%3E%3C/svg%3E") 10px center/16px no-repeat}
+.res .btn.pri{background:#39c2dc;border-color:#39c2dc;color:#0b1f3a}
+.res .btn.pri:hover{background:#fff;border-color:#fff}
 </style>
 <section class="band dfit" id="dfit">
   <div class="wrap">
     <div class="head"><h2>D-FIT 공정 진단</h2><p>Dispersion Formulation Intelligence Test</p></div>
     <ol class="flow">
       <li><b>스펙 입력</b><span>고객 공정 조건을 표준 항목으로</span></li>
-      <li><b>매칭</b><span>조성–공정–물성 데이터와 비교</span></li>
-      <li><b>추천</b><span>Grade·공정 레시피·QC 항목</span></li>
+      <li><b>Grade 추천</b><span>입력하면 바로 확인</span></li>
+      <li><b>상세 리포트</b><span>요청 검토 후 승인 고객에게</span></li>
       <li><b>PoC 피드백</b><span>적용 결과로 조건 재보정</span></li>
     </ol>
     <div class="tool">
@@ -208,15 +209,16 @@ a{color:inherit}
         </fieldset>
       </form>
       <aside class="res" aria-live="polite">
-        <div class="rh"><span>D-FIT 진단 리포트</span><span id="rid"></span></div>
+        <div class="rh"><span>D-FIT 진단</span><span id="rid"></span></div>
         <div class="big"><b id="rg">G3</b><span id="rn">Process</span></div>
         <p class="why" id="rwhy"></p>
-        <dl id="rdl"></dl>
-        <h3>확인할 점</h3>
-        <ul id="rnote"></ul>
-        <div class="btns"><button type="button" class="btn" id="copy">결과 복사</button><button type="button" class="btn" id="print" hidden>인쇄·PDF 저장</button></div>
+        <h3>상세 리포트 <small>승인 고객 전용</small></h3>
+        <ul class="lock">
+          <li>조성 조건</li><li>권장 점도</li><li>코팅·인쇄 조건</li><li>건조·박막 조건</li><li>후처리</li><li>QC 평가 항목</li>
+        </ul>
+        <div class="btns"><a class="btn pri" id="req" href="mailto:nanoangeltech@gmail.com">상세 리포트 요청</a></div>
         <p class="ok" id="ok"></p>
-        <p class="v1">진단 결과는 참고용입니다. 정확한 공정 조건은 <a href="mailto:tjha@kw.ac.kr" style="color:inherit">tjha@kw.ac.kr</a>로 문의해 주세요.</p>
+        <p class="v1">추천 Grade는 참고용입니다. 상세 리포트는 요청을 검토한 뒤 승인 고객께 보내 드립니다.</p>
       </aside>
     </div>
   </div>
@@ -245,12 +247,12 @@ a{color:inherit}
 
 <style>
 .contact{background:var(--deep);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px)}
 .contact p{color:#c3cddd;margin-top:10px}
-.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ways{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.3fr);gap:16px}
 .ways div{border-top:1px solid #2b4060;padding-top:12px}
 .ways span{display:block;color:#93a1b7;font-size:13px}
-.ways b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.ways b{font-size:16px;font-weight:600;overflow-wrap:break-word}
 .ways a{text-decoration:none}
 @media(max-width:820px){.contact .wrap,.ways{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -258,12 +260,11 @@ a{color:inherit}
   <div class="wrap">
     <div>
       <h2>문의</h2>
-      <p>광운대학교 첨단재료 및 소자공학 연구실에서 시작한 나노소재 기업입니다.</p>
     </div>
     <div class="ways">
-      <div><span>이메일</span><b><a href="mailto:tjha@kw.ac.kr">tjha@kw.ac.kr</a></b></div>
+      <div><span>이메일</span><b><a href="mailto:nanoangeltech@gmail.com">nanoangeltech@gmail.com</a></b></div>
       <div><span>전화</span><b><a href="tel:+8229408678">02-940-8678</a></b></div>
-      <div><span>주소</span><b>서울 노원구 광운로 20, 광운대학교 참빛관 608호</b></div>
+      <div><span>주소</span><b>서울 노원구 광운로 20, <span style="display:inline-block">광운대학교 참빛관 608호</span></b></div>
     </div>
   </div>
 </section>
@@ -276,7 +277,7 @@ footer .logo svg{width:22px;height:17px}footer .logo span{font-size:15px}
 <footer>
   <div class="wrap">
     <span class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><span>nanoangeltech</span></span>
-    <span>주식회사 나노엔젤테크 · 대표이사 하태준 · 사업자등록번호 576-81-04142</span>
+    <span>주식회사 나노엔젤테크 · 대표이사 하태준 · 사업자등록번호 <span style="white-space:nowrap">576-81-04142</span></span>
     <span>© 2026 NanoAngel Tech</span>
   </div>
 </footer>
@@ -296,89 +297,52 @@ footer .logo svg{width:22px;height:17px}footer .logo span{font-size:15px}
   const EX = {purpose:'coat', field:'투명 히터 전극', rs:'1000', tr:'80', conc:'std', visc:'low', solv:'water', qty:'poc', sub:'pet', method:'spray', tmax:'120', post:'heat', probs:['surf','ring']};
   const ids = Object.keys(EX).filter(k => k !== 'probs');
   const opt = id => $(id).options[$(id).selectedIndex].text;
+  const lab = k => $(k).closest('label').firstChild.textContent.trim();
   const PROB = {agg:'응집·침전', ring:'코팅 불균일', rs:'면저항이 높음', surf:'계면활성제 잔류', repro:'배치 간 편차'};
   const getForm = () => { const d = {}; ids.forEach(k => d[k] = $(k).value.trim()); d.probs = [...document.querySelectorAll('#probs input:checked')].map(c => c.value); return d; };
   const setForm = d => { ids.forEach(k => $(k).value = d[k]); document.querySelectorAll('#probs input').forEach(c => c.checked = d.probs.includes(c.value)); };
   const now = new Date(), pad = n => String(n).padStart(2, '0');
   const rid = `DFIT-${String(now.getFullYear()).slice(2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  const today = `${now.getFullYear()}. ${pad(now.getMonth() + 1)}. ${pad(now.getDate())}.`;
 
   const advise = d => {
     let g, why, start = null;
     if (d.solv === 'org') { g = 'G5'; why = '현재 제품은 물 기반이라, 유기용매 분산은 G5 맞춤 개발로 상담합니다.'; }
-    else if (d.conc === 'high' || d.visc === 'high' || d.method === 'screen') { g = 'G5'; start = 'G3'; why = '고농도·고점도(페이스트) 조건은 G5 맞춤으로 상담하고, 지금은 G3로 분산 거동을 먼저 평가합니다.'; }
+    else if (d.conc === 'high' || d.visc === 'high' || d.method === 'screen') { g = 'G5'; start = 'G3'; why = '고농도·고점도 조건은 G5 맞춤으로 상담하고, 지금은 G3로 먼저 평가합니다.'; }
     else if (d.purpose === 'battery') { g = 'G4'; start = 'G3'; why = '고전도성 Grade(G4)는 개발 중이라, 지금은 G3로 평가를 시작합니다.'; }
-    else if (d.purpose === 'device') { g = 'G5'; start = 'G2'; why = '전자소자용은 G5 맞춤으로 상담하고, 지금은 개별 분산도가 가장 높은 G2로 평가를 시작합니다.'; }
-    else if (d.method === 'spray' || d.purpose === 'coat') { g = 'G3'; why = '표면전하가 가장 커서 분무·대면적 코팅 중에도 안정합니다.'; }
+    else if (d.purpose === 'device') { g = 'G5'; start = 'G2'; why = '전자소자용은 G5 맞춤으로 상담하고, 지금은 G2로 평가를 시작합니다.'; }
+    else if (d.method === 'spray' || d.purpose === 'coat') { g = 'G3'; why = '분무·대면적 코팅에 맞춘 Grade입니다.'; }
     else if (d.purpose === 'screen') { g = 'G1'; why = '분산 조건과 기초 물성을 비교하기에 알맞습니다.'; }
-    else { g = 'G2'; why = '개별 분산도가 가장 높아 박막·센서에 알맞습니다.'; }
+    else { g = 'G2'; why = '박막·센서용으로 알맞은 Grade입니다.'; }
     const rs = parseFloat(d.rs);
     if (!isNaN(rs) && rs > 0 && rs < 100 && ['G1','G2','G3'].includes(g)) { start = g; g = 'G4'; why = `목표 면저항이 100 Ω/sq 미만이라 고전도성 G4(개발 중) 대상이며, 지금은 ${start}로 평가를 시작합니다.`; }
-    const use = start || g;
-
-    const comp = d.solv === 'org' ? '유기용매 분산은 고객 용매에 맞춰 맞춤 설계(G5)'
-      : (d.conc === 'high' ? '고농도 조성은 맞춤 설계(G5) · 평가는 SWCNT 0.10 wt% 수분산액으로 시작'
-      : 'SWCNT 0.10 wt% · 탈이온수 · 나노셀룰로오스 분산(계면활성제 없음)');
-    const vRec = {drop:'저점도', spray:'저점도 (10 cP 미만)', spin:'저~중점도', bar:'중점도 (10~1,000 cP)', ink:'저점도 (잉크젯 헤드 기준)', screen:'고점도·페이스트'}[d.method];
-    const t = parseFloat(d.tmax), heat = isNaN(t) ? 95 : Math.max(25, Math.min(95, t - 10));
-    const pre = '기판 세정(아세톤 → IPA → 탈이온수) 후 UV-오존 친수화' + (d.sub === 'pet' ? '(고분자 필름은 처리 시간 단축)' : '');
-    const coat = {drop:'기판 면적에 맞춰 적하', spray:'분사 거리 30 cm, 1초 분사·5초 대기 반복', bar:'바 번호·도포 속도는 고객 장비 기준', spin:'회전수·적하량은 PoC에서 결정', ink:'헤드·토출 조건은 PoC에서 결정', screen:'페이스트 조성 확정 후 PoC에서 결정'}[d.method];
-    const dry = {drop:'상온 건조, 두께는 적하량으로 조절', spray:`기판 ${heat} °C 가열 상태로 분사, 두께는 분사 횟수로 조절`, bar:`도포 후 ${heat} °C에서 건조`, spin:`${heat} °C 이하에서 건조`, ink:`${heat} °C 이하에서 건조`, screen:'PoC에서 결정'}[d.method];
-    const post = {any:'막에 남은 셀룰로오스를 줄이는 후처리(개발 중)를 PoC에서 검토', heat:`허용 온도(${isNaN(t) ? '-' : t + ' °C'}) 안에서 열처리만 적용`, none:'후처리 없이 쓰는 조건으로 설계'}[d.post];
-    const film = {film:'면저항(4탐침) · 투과도(550 nm) · 균일도', coat:'면저항(4탐침) · 투과도(550 nm) · 균일도', sensor:'면저항 · 균일도 · 감응 특성(고객 평가)', battery:'분산성 · 전극 저항(고객 평가)', device:'막 균일도 · 전기적 특성(고객 평가)', screen:'면저항 · 분산 상태 비교'}[d.purpose];
-    const qc = `분산액: 원심 후 잔존율 · S11 피크 · 제타전위(Lot별 CoA) / 막: ${film}`;
-    const nextQ = {s25:'유상 샘플 25 mL', e100:'평가용 100 mL', poc:'고객 공정용 PoC 샘플 2~3종', reg:'PoC 후 확정 레시피로 정기 납품'}[d.qty];
-    const next = (['G4','G5'].includes(g) ? `${g} 개발 상담과 함께 ${use}로 우선 평가 → ` : `${use} → `) + nextQ;
-
-    const note = [];
-    if ((d.visc === 'low' && ['bar','screen'].includes(d.method)) || (d.visc === 'high' && ['spray','ink','drop'].includes(d.method))) note.push('선택한 점도 범위와 도포 방식이 잘 맞지 않아 PoC에서 함께 조정합니다');
-    else if (d.visc === 'mid') note.push('점도는 도포 방식에 맞춰 PoC에서 조정합니다');
-    if (!isNaN(t) && t < 95 && ['spray','bar'].includes(d.method)) note.push(`허용 온도가 ${t} °C라 건조 온도를 낮추고 시간을 늘립니다`);
-    if (d.rs || d.tr) note.push('목표' + (d.rs ? ` 면저항 ${Number(d.rs).toLocaleString()} Ω/sq` : '') + (d.tr ? ` · 투과도 ${d.tr}%` : '') + '는 고객 기판으로 PoC에서 확인합니다');
-    if (d.probs.includes('surf')) note.push('계면활성제를 쓰지 않아 씻어 낼 잔류물이 없습니다');
-    if (d.probs.includes('ring')) note.push('커피링은 기판 가열과 짧게 나눈 도포로 줄입니다');
-    if (d.probs.includes('agg')) note.push('희석은 탈이온수로 하고 첨가제는 소량씩 넣으며 확인합니다');
-    if (d.probs.includes('rs')) note.push('면저항은 적층 횟수와 후처리 조건으로 낮추는 방향을 검토합니다');
-    if (d.probs.includes('repro')) note.push('Lot마다 품질검사서(CoA)를 드립니다');
-    if (!note.length) note.push('제품사양서와 공정가이드를 샘플과 함께 드립니다');
-
-    const rows = [['조성 조건', comp], ['권장 점도', vRec], ['코팅·인쇄', pre + ' → ' + coat], ['건조·박막', dry], ['후처리', post], ['QC 평가', qc], ['다음 단계', next]];
-    return {g, start, why, rows, note};
+    return {g, start, why};
   };
 
+  const request = (d, a) => ['[D-FIT 상세 리포트 요청]', '요청번호: ' + rid, '회사명: ', '담당자·연락처: ', '',
+    '■ 입력', `${lab('purpose')}: ${opt('purpose')}`, `${lab('field')}: ${d.field || '-'}`, `${lab('rs')}: ${d.rs || '-'}`, `${lab('tr')}: ${d.tr || '-'}`,
+    ...['conc','visc','solv','qty','sub','method'].map(k => `${lab(k)}: ${opt(k)}`),
+    `${lab('tmax')}: ${d.tmax || '-'}`, `${lab('post')}: ${opt('post')}`,
+    `기존 공정 문제: ${d.probs.map(p => PROB[p]).join(', ') || '-'}`, '',
+    `■ 추천 Grade: ${a.g} ${G[a.g].name}${a.start ? ' (지금은 ' + a.start + '로 시작)' : ''}`].join('\n');
+
+  let txt = '';
   const render = () => {
     const d = getForm(), a = advise(d);
-    $('rid').textContent = `${rid} · ${today}`;
+    $('rid').textContent = rid;
     $('rg').textContent = a.g;
     $('rn').textContent = G[a.g].name + (a.start ? ` · 지금은 ${a.start}로 시작` : '');
     $('rwhy').textContent = a.why;
-    const dl = $('rdl'); dl.replaceChildren();
-    a.rows.forEach(([k, v]) => { dl.append(Object.assign(document.createElement('dt'), {textContent: k}), Object.assign(document.createElement('dd'), {textContent: v})); });
-    $('rnote').replaceChildren(...a.note.slice(0, 4).map(x => Object.assign(document.createElement('li'), {textContent: x})));
-    return {d, a};
-  };
-  const report = () => {
-    const {d, a} = render();
-    const lab = k => $(k).closest('label').firstChild.textContent.trim();
-    return ['[D-FIT 진단 리포트] ' + rid + ' · ' + today, '',
-      '■ 입력', `적용 분야: ${opt('purpose')}${d.field ? ' / ' + d.field : ''}`,
-      `목표 물성: 면저항 ${d.rs || '-'} Ω/sq, 투과도 ${d.tr || '-'} %`,
-      ...['conc','visc','solv','qty','sub','method','post'].map(k => `${lab(k)}: ${opt(k)}`),
-      `기판 허용 온도: ${d.tmax || '-'} °C`, `기존 공정 문제: ${d.probs.map(p => PROB[p]).join(', ') || '-'}`, '',
-      '■ 추천', `Grade: ${a.g} ${G[a.g].name}${a.start ? ' (지금은 ' + a.start + '로 시작)' : ''}`, a.why,
-      ...a.rows.map(([k, v]) => `${k}: ${v}`), '', '■ 확인할 점', ...a.note.map(n => '- ' + n), '', '※ 참고용 결과입니다. 정확한 공정 조건은 tjha@kw.ac.kr로 문의해 주세요.'].join('\n');
+    txt = request(d, a);
+    $('req').href = 'mailto:nanoangeltech@gmail.com?subject=' + encodeURIComponent('[D-FIT 상세 리포트 요청] ' + rid) + '&body=' + encodeURIComponent(txt);
   };
   $('f').addEventListener('input', render);
   $('f').addEventListener('change', render);
   $('f').addEventListener('submit', e => e.preventDefault());
-  $('copy').addEventListener('click', async () => {
-    const t = report();
+  $('req').addEventListener('click', async () => {
     document.querySelector('.res pre')?.remove();
-    try { await navigator.clipboard.writeText(t); $('ok').textContent = '복사했습니다. tjha@kw.ac.kr로 보내 주세요.'; }
-    catch (e) { $('ok').textContent = '아래 내용을 선택해 복사해 주세요.'; const p = document.createElement('pre'); p.textContent = t; $('ok').after(p); }
+    try { await navigator.clipboard.writeText(txt); $('ok').textContent = '메일 앱이 열리지 않으면, 복사된 내용을 nanoangeltech@gmail.com으로 보내 주세요.'; }
+    catch (e) { $('ok').textContent = '메일 앱이 열리지 않으면, 아래 내용을 nanoangeltech@gmail.com으로 보내 주세요.'; const p = document.createElement('pre'); p.textContent = txt; $('ok').after(p); }
   });
-  let top = false; try { top = window.self === window.top; } catch (e) {}
-  if (top) { $('print').hidden = false; $('print').addEventListener('click', () => { try { window.print(); } catch (e) {} }); }
   setForm(EX); render();
 }
 </script>
